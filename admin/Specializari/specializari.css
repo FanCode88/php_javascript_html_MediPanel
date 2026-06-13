@@ -1,0 +1,168 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f4f4f4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+h2 {
+  color: #333;
+  margin: 20px 0;
+  font-size: 28px;
+  text-align: center;
+}
+
+/* Formularul de adăugare */
+form#formAdaugaSpecializare {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #333;
+  border-radius: 10px;
+  padding: 30px;
+  width: 400px;
+  gap: 16px;
+  box-shadow: 0px 0px 15px 5px rgba(0, 0, 0, 0.13);
+  background-color: #fff;
+}
+
+.wrapper {
+  display: flex;
+  gap: 10px;
+}
+
+input[name='nume'] {
+  width: 200px;
+  height: 40px;
+  border-radius: 5px;
+  font-size: 16px;
+  padding: 5px;
+}
+
+/* Buton adaugare */
+.adaugaSpecializare {
+  padding: 12px 20px;
+  background: #3498db;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.adaugaSpecializare:hover {
+  background: #2980b9;
+}
+
+/* Cardul individual (Specializarea) */
+ul#listaSpecializari li {
+  display: flex;
+  flex-direction: column; /* Elementele se așază pe verticală */
+  justify-content: space-between; /* Împinge numele la maxim sus și butoanele la maxim jos */
+  align-items: center; /* Centrează tot conținutul pe orizontală */
+  padding: 25px; /* Spațiu interior generos în interiorul chenarului */
+  min-height: 160px; /* Forțăm o înălțime minimă egală pentru toate cardurile, ca să arate uniform */
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); /* O umbră puțin mai fină și modernă */
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+ul#listaSpecializari li:hover {
+  transform: translateY(-3px); /* Efect subtil de ridicare la hover */
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+}
+
+/* Numele specializării (Textul) */
+ul#listaSpecializari li .nume {
+  font-size: 18px;
+  font-weight: bold;
+  color: #2c3e50;
+  text-align: center;
+  margin-bottom: 20px; /* Spațiul controlat dintre text și butoane */
+  word-break: break-word;
+  flex-grow: 1; /* Îi permite textului să ocupe spațiul disponibil de sus */
+  display: flex;
+  align-items: center; /* Centrează textul pe verticală dacă are două rânduri */
+}
+
+/* Containerul de butoane (Wrapper-ul) */
+ul#listaSpecializari li .wrapper {
+  margin-top: auto; /* Garantează că butoanele rămân prinse de fundul cardului */
+  display: flex;
+  justify-content: center;
+  gap: 12px; /* Spațiu controlat între cele două butoane */
+  width: 100%;
+}
+
+/* Butoane */
+.sterge {
+  background: #e74c3c;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  color: #fff;
+  font-weight: bold;
+}
+
+.sterge:hover {
+  background: #c0392b;
+}
+
+.modifica {
+  background: #27ae60;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  color: #fff;
+  font-weight: bold;
+}
+
+.modifica:hover {
+  background: #1e8449;
+}
+
+/* Responsive pentru ecrane mici */
+@media (max-width: 768px) {
+  form#formAdaugaSpecializare {
+    width: 95%;
+  }
+  ul#listaSpecializari {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  ul#listaSpecializari {
+    grid-template-columns: 1fr;
+  }
+  .wrapper {
+    flex-direction: column;
+  }
+  .sterge,
+  .modifica {
+    width: 100%;
+  }
+}
+
+a {
+  color: #e74c3c;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: bold;
+  margin-top: 20px;
+}

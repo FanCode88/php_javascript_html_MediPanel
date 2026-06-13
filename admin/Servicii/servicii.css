@@ -1,0 +1,212 @@
+/* === 1. Resetare și Setări Globale === */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f4f4f4;
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* Centrează perfect toate elementele mari pe orizontală */
+  min-height: 100vh;
+  padding: 20px;
+}
+
+/* === 2. Titluri === */
+h2 {
+  color: #333;
+  margin-top: 30px;
+  margin-bottom: 20px;
+  font-size: 28px;
+  text-align: center;
+}
+
+h3 {
+  color: #444;
+  margin-top: 25px;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+/* === 3. Formularul de Adăugare Serviciu (Tab-ul) === */
+form#formAdaugaServiciu {
+  margin-top: 10px;
+  margin-bottom: 40px;
+  padding: 25px;
+  width: 100%;
+  max-width: 400px; /* Îi dă o lățime fixă elegantă */
+  display: flex;
+  flex-direction: column;
+  border-radius: 10px;
+  box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.1);
+  background-color: #fff;
+}
+
+form#formAdaugaServiciu select,
+form#formAdaugaServiciu input,
+form#formAdaugaServiciu textarea {
+  margin: 8px 0;
+  padding: 10px;
+  font-size: 16px;
+  width: 100%;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  font-family: inherit;
+}
+
+form#formAdaugaServiciu textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+form#formAdaugaServiciu button.adauga {
+  padding: 12px;
+  background: #3498db;
+  color: #fff;
+  font-size: 16px;
+  font-weight: bold;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: background 0.2s ease;
+}
+
+form#formAdaugaServiciu button.adauga:hover {
+  background: #2980b9;
+}
+
+/* === 4. Grid-ul de Servicii (Lista) === */
+ul#listaServicii {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+  padding: 0;
+  list-style: none;
+  width: 100%;
+  max-width: 400px;
+  margin: 10px auto;
+  justify-content: center;
+}
+
+/* Card individual */
+ul#listaServicii li {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: stretch;
+  padding: 20px;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  min-height: 220px;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+
+/* Container text din card (Titlu + Specializare) */
+.container-info {
+  background-color: #f8f9fa;
+  border-left: 4px solid #3498db;
+  border-radius: 6px;
+  padding: 12px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.container-info strong {
+  font-size: 18px;
+  color: #2c3e50;
+  word-break: break-word;
+}
+
+.specializare-tag {
+  font-size: 13px;
+  font-weight: bold;
+  color: #7f8c8d;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Descriere */
+.descriere-text {
+  font-size: 14px;
+  color: #555;
+  margin: 15px 0;
+  text-align: center;
+  font-style: italic;
+  display: block;
+  flex-grow: 1;
+  word-break: break-word;
+}
+
+/* Wrapper Butoane */
+.wrapper {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 5px;
+}
+
+.sterge,
+.modifica {
+  border: none;
+  padding: 10px 18px;
+  border-radius: 5px;
+  cursor: pointer;
+  color: #fff;
+  font-weight: bold;
+  font-size: 14px;
+  flex: 1;
+  transition: background 0.2s ease;
+}
+
+.sterge {
+  background: #e74c3c;
+}
+.sterge:hover {
+  background: #c0392b;
+}
+
+.modifica {
+  background: #27ae60;
+}
+.modifica:hover {
+  background: #1e8449;
+}
+
+/* === 5. Link-ul Înapoi la Dashboard === */
+a {
+  color: #e74c3c;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: bold;
+  margin-top: 30px;
+  margin-bottom: 20px;
+  text-align: center;
+  display: block;
+}
+
+/* === 6. Responsive === */
+@media (max-width: 768px) {
+  ul#listaServicii {
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  form#formAdaugaServiciu {
+    max-width: 100%;
+  }
+  ul#listaServicii {
+    grid-template-columns: 1fr;
+  }
+}

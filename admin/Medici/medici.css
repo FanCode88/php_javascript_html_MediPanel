@@ -1,0 +1,216 @@
+/* === 1. Resetare și Setări Globale === */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f4f4f4;
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* Centrează perfect componentele mari */
+  min-height: 100vh;
+  padding: 20px;
+}
+
+/* === 2. Titluri === */
+h2 {
+  color: #333;
+  margin-top: 30px;
+  margin-bottom: 20px;
+  font-size: 28px;
+  text-align: center;
+}
+
+h3 {
+  color: #333;
+  margin-top: 25px;
+  margin-bottom: 15px;
+  font-size: 22px;
+  text-align: center;
+}
+
+/* === 3. Formularul de Adăugare (Tab-ul Central) === */
+form#formAdaugaMedic {
+  margin-top: 10px;
+  margin-bottom: 40px;
+  padding: 25px;
+  width: 100%;
+  max-width: 400px; /* Lățime stabilă și corectă */
+  display: flex;
+  flex-direction: column;
+  border-radius: 10px;
+  box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.1);
+  background-color: #fff;
+  border: none; /* S-a scos border-ul negru vechi pentru un aspect curat */
+}
+
+form#formAdaugaMedic select,
+form#formAdaugaMedic input,
+form#formAdaugaMedic textarea {
+  width: 100%;
+  padding: 10px;
+  font-size: 16px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  margin: 8px 0;
+  font-family: inherit;
+}
+
+form#formAdaugaMedic textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+button.addMedic {
+  padding: 12px;
+  background-color: #3498db;
+  color: #fff;
+  font-weight: bold;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  width: 100%;
+  margin-top: 10px;
+  transition: background 0.2s ease;
+}
+
+button.addMedic:hover {
+  background-color: #2980b9;
+}
+
+/* === 4. Grid-ul de Carduri (Grupare și Centrare) === */
+ul#listaMedici {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Auto-fit oprește alinierea doar în stânga */
+  gap: 25px;
+  padding: 0;
+  margin: 10px auto;
+  list-style: none;
+  width: 100%;
+  max-width: 400px;
+  justify-content: center; /* Centrează cardurile pe ecran dacă sunt puține */
+}
+
+/* Card individual stilizat vertical */
+ul#listaMedici li {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: stretch;
+  padding: 20px;
+  border-radius: 10px;
+  background-color: #fff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  min-height: 230px; /* S-a mărit înălțimea minimă pentru a include frumos descrierile */
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+/* Container text (Nume + Specializare) */
+.info {
+  background-color: #f8f9fa;
+  border-left: 4px solid #3498db;
+  border-radius: 6px;
+  padding: 12px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 0;
+}
+
+.info strong.nume {
+  font-size: 18px;
+  color: #2c3e50;
+  margin-bottom: 0;
+  word-break: break-word;
+}
+
+.info span.specializare {
+  font-size: 13px;
+  font-weight: bold;
+  color: #7f8c8d;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Descriere text elastic */
+span.descriere {
+  font-size: 14px;
+  font-style: italic;
+  color: #555;
+  margin: 15px 0;
+  text-align: center;
+  display: block;
+  flex-grow: 1; /* Împinge butoanele jos dacă descrierea e mică */
+  word-break: break-word;
+}
+
+/* Wrapper Butoane */
+.wrapper {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 5px;
+}
+
+.sterge,
+.modifica {
+  border: none;
+  padding: 10px 18px;
+  border-radius: 5px;
+  cursor: pointer;
+  color: #fff;
+  font-weight: bold;
+  font-size: 14px;
+  flex: 1; /* Butoane perfect egale */
+  transition: background 0.2s ease;
+}
+
+.sterge {
+  background: #e74c3c;
+}
+.sterge:hover {
+  background: #c0392b;
+}
+
+.modifica {
+  background: #27ae60;
+}
+.modifica:hover {
+  background: #1e8449;
+}
+
+/* === 5. Link Dashboard === */
+a {
+  color: #e74c3c;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: bold;
+  margin-top: 30px;
+  margin-bottom: 20px;
+  text-align: center;
+  display: block;
+}
+
+/* === 6. Responsive === */
+@media (max-width: 768px) {
+  ul#listaMedici {
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  form#formAdaugaMedic {
+    max-width: 100%;
+  }
+
+  ul#listaMedici {
+    grid-template-columns: 1fr;
+  }
+}
